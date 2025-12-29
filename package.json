@@ -1,0 +1,52 @@
+{
+  "name": "pwt-ent-frmwrk",
+  "version": "1.0.0",
+  "description": "Enterprise-level test automation framework using Playwright with TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project='Mobile Chrome' --project='Mobile Safari'",
+    "test:dev": "dotenv -e .env.dev -- playwright test",
+    "test:dev:ui": "dotenv -e .env.dev -- playwright test tests/ui --headed --project='chromium' ",
+    "test:dev:api": "dotenv -e .env.dev -- playwright test tests/api",
+    "test:qa": "dotenv -e .env.qa -- playwright test",
+    "test:qa:ui": "dotenv -e .env.qa -- playwright test tests/ui --headed --project='chromium'",
+    "test:qa:api": "dotenv -e .env.qa -- playwright test tests/api",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf test-results playwright-report dist",
+    "docker:build": "docker build -t pwt-ent-frmwrk .",
+    "docker:run": "docker run --rm -v $(pwd)/test-results:/app/test-results pwt-ent-frmwrk"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "automation",
+    "typescript",
+    "enterprise",
+    "framework"
+  ],
+  "author": "vijay surineni",
+  "license": "ISC",
+  "devDependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "dotenv": "^16.4.7",
+    "dotenv-cli": "^11.0.0",
+    "mysql2": "^3.11.5",
+    "pg": "^8.13.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2",
+    "winston": "^3.17.0"
+  }
+}

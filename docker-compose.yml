@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  playwright-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: playwright-tests
+    volumes:
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+      - ./logs:/app/logs
+    environment:
+      - NODE_ENV=test
+      - BASE_URL=${BASE_URL:-http://localhost:3000}
+      - API_BASE_URL=${API_BASE_URL:-http://localhost:3000/api}
+      - CI=true
+    networks:
+      - test-network
+
+  # Optional: Add your application service here for end-to-end testing
+  # app:
+  #   image: your-app-image
+  #   ports:
+  #     - "3000:3000"
+  #   networks:
+  #     - test-network
+
+networks:
+  test-network:
+    driver: bridge
